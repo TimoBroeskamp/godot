@@ -29,6 +29,8 @@ func _ready() -> void:
 		pools[data] = pool_array
 
 func _process(delta: float) -> void:
+	if not is_instance_valid(player):
+		return  # player died, stop spawning
 	elapsed += delta
 	var t : float = clamp(elapsed / run_duration, 0.0, 1.0)
 	current_difficulty = difficulty_curve.sample(t)
@@ -81,18 +83,27 @@ func _spawn_from_pool(data: enemyWeight) -> bool:
 
 func _get_valid_spawn_point() -> Vector2:
 	var map_rid := nav_region.get_navigation_map()
+	var best_point := Vector2.ZERO
+	var best_distance := -1.0
 	for i in 30:
 		var point := NavigationServer2D.map_get_random_point(map_rid, 1, false)
-		if point.distance_to(player.global_position) >= min_spawn_distance:
+		var distance := point.distance_to(player.global_position)
+		if distance >= min_spawn_distance:
 			return point
-	push_warning("No valid spawn point found after 30 tries")
-	return player.global_position
+		if distance > best_distance:
+			best_distance = distance
+			best_point = point
+	# No point far enough away: use the farthest one found instead of spawning on the player
+	push_warning("No valid spawn point found after 30 tries, using farthest point (%.0f px)" % best_distance)
+	return best_point
 
 func _on_enemy_died(enemy: Node2D, data: enemyWeight) -> void:
 	_deactivate(enemy)
 	pools[data].append(enemy)
 
 func _activate(enemy: Node2D) -> void:
+	# Position is already set by the caller, so the body re-enters physics at the spawn point
+	enemy.process_mode = Node.PROCESS_MODE_INHERIT
 	enemy.visible = true
 	enemy.set_physics_process(true)
 	enemy.set_process(true)
@@ -105,6 +116,9 @@ func _activate(enemy: Node2D) -> void:
 		enemy.reset_state()
 
 func _deactivate(enemy: Node2D) -> void:
+	# Fully pause pooled enemies (incl. Navigation child) and remove their bodies from physics.
+	# set_physics_process(false) alone gets re-enabled by Godot when the node becomes ready.
+	enemy.process_mode = Node.PROCESS_MODE_DISABLED
 	enemy.visible = false
 	enemy.set_physics_process(false)
 	enemy.set_process(false)
