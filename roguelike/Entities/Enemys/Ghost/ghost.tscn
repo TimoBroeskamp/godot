@@ -92,7 +92,7 @@ shape = SubResource("CapsuleShape2D_c348c")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=2019417130]
 collision_layer = 2
-collision_mask = 32
+collision_mask = 16
 script = ExtResource("4_xc36f")
 metadata/_custom_type_script = "uid://oara1kagvgii"
 

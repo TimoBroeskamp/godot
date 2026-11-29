@@ -1095,10 +1095,10 @@ layout_mode = 0
 offset_right = 173.0
 offset_bottom = 91.0
 
-[node name="Control" parent="CanvasLayer/Control/VBoxContainer" unique_id=1150418983 instance=ExtResource("14_04dnl")]
+[node name="Healthbar" parent="CanvasLayer/Control/VBoxContainer" unique_id=610626499 instance=ExtResource("15_42qyd")]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 
-[node name="Control2" parent="CanvasLayer/Control/VBoxContainer" unique_id=610626499 instance=ExtResource("15_42qyd")]
+[node name="Experiencebar" parent="CanvasLayer/Control/VBoxContainer" unique_id=1150418983 instance=ExtResource("14_04dnl")]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2

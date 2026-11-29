@@ -1,28 +1,23 @@
-extends ProgressBar
+extends Control
 
-@onready var timer = $Timer
-@onready var damage_bar = $ProgressBar
+@onready var health_bar = $Healthbar
 
-var health = 0 : set = _set_health
+func _ready() -> void:
+	print("HUD ready auf: ", get_path())
+	var player = get_tree().get_first_node_in_group("player")
 
-func _set_health(new_health):
-	var prev_health = health
-	health = min(max_value, new_health)
-	value = health
-	
-	if health < prev_health:
-		timer.start()
-	else:
-		damage_bar.value = health
+	var stats: Stats = player.get_node("Stats")
+	health_bar.init_health(stats.max_health)
 
-func init_health(_health):
-	health = _health
-	max_value = health
-	value = health
-	damage_bar.max_value = health
-	damage_bar.value = health
+	stats.health_changed.connect(func(_diff):
+		health_bar.health = stats.health
+	)
+	print("testprint", health_bar.health, stats.max_health)
+	stats.max_health_changed.connect(func(_diff):
+		health_bar.max_value = stats.max_health
+		health_bar.damage_bar.max_value = stats.max_health
+	)
 
 
 func _on_timer_timeout() -> void:
-	damage_bar.value = health
-	
+	pass # Replace with function body.

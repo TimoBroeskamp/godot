@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://cb1xqg6tkcb68"]
 
-[ext_resource type="Script" uid="uid://jog8wtjly1dw" path="res://Components/health/scripts/HUD/player_healthbar.gd" id="1_m702a"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qysqr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inmiq"]
@@ -31,7 +29,6 @@ theme_override_styles/background = SubResource("StyleBoxEmpty_qysqr")
 theme_override_styles/fill = SubResource("StyleBoxFlat_inmiq")
 value = 60.0
 show_percentage = false
-script = ExtResource("1_m702a")
 
 [node name="ProgressBar" type="ProgressBar" parent="ProgressBar" unique_id=1551965784]
 z_index = -1
