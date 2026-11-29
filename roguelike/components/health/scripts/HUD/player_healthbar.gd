@@ -17,7 +17,3 @@ func _ready() -> void:
 		health_bar.max_value = stats.max_health
 		health_bar.damage_bar.max_value = stats.max_health
 	)
-
-
-func _on_timer_timeout() -> void:
-	pass # Replace with function body.
