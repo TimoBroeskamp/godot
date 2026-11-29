@@ -580,7 +580,7 @@ wall_min_slide_angle = 1.5707964
 safe_margin = 0.5
 script = ExtResource("1_nn0oq")
 
-[node name="Stats" type="Node" parent="." unique_id=978262829 groups=["player"]]
+[node name="Stats" type="Node" parent="." unique_id=978262829]
 script = ExtResource("2_ry37w")
 max_health = 10.0
 damage = 2.0
