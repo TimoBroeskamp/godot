@@ -6,7 +6,7 @@
 - [x] add a basic enemy that moves towards you
 - [x] enemy deals damage
 - [x] add spawning logic
-- [ ] add HUD(Pause screen and Main screen)
+- [x] add HUD(Pause screen and Main screen)
 - [ ] add Levels
 - [ ] add 3 simple augments
 - [ ] add 2 more generic enemys
