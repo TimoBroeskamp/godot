@@ -10,6 +10,10 @@ signal closed
 func _ready() -> void:
 	fullscreen_check.button_pressed = Settings.fullscreen
 	fullscreen_check.toggled.connect(Settings.set_fullscreen)
+	# An embedded game window (editor "Game" tab) can't change its window mode.
+	if Engine.is_embedded_in_editor():
+		fullscreen_check.disabled = true
+		fullscreen_check.tooltip_text = "Fullscreen is unavailable while the game is embedded in the editor."
 	back_button.pressed.connect(func(): closed.emit())
 
 
