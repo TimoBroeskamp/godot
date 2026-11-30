@@ -27,7 +27,7 @@ script = ExtResource("1_0dhkt")
 
 [node name="Stats" type="Node" parent="." unique_id=285930427]
 script = ExtResource("1_bgsb5")
-max_health = 5.0
+max_health = 4.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2144340226]
 position = Vector2(0, -1)
