@@ -127,6 +127,7 @@ func _activate(enemy: Node2D) -> void:
 	enemy.get_node("HurtBox").set_deferred("monitorable", true)
 	enemy.get_node("HitBox").set_deferred("monitoring", true)
 	enemy.get_node("HitBox").set_deferred("monitorable", true)
+	enemy.get_node("Navigation").set_avoidance_active(true)
 	if enemy.has_method("reset_state"):
 		enemy.reset_state()
 
@@ -142,3 +143,5 @@ func _deactivate(enemy: Node2D) -> void:
 	enemy.get_node("HurtBox").set_deferred("monitorable", false)
 	enemy.get_node("HitBox").set_deferred("monitoring", false)
 	enemy.get_node("HitBox").set_deferred("monitorable", false)
+	# Otherwise living enemies would keep dodging the pooled ones' last position
+	enemy.get_node("Navigation").set_avoidance_active(false)

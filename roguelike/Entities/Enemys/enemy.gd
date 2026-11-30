@@ -17,6 +17,7 @@ func _ready():
 	add_to_group("enemies")
 	status = STATUS_EFFECTS.instantiate()
 	add_child(status)
+	navigation.setup_avoidance($CollisionShape2D.shape)
 
 	health_bar.init_health(stats.max_health)
 	
@@ -51,7 +52,12 @@ func _physics_process(_delta: float) -> void:
 
 # Movement
 func move_to_player() -> void:
-	velocity = navigation.move_direction * stats.movement_speed * status.speed_multiplier()
+	var speed := stats.movement_speed * status.speed_multiplier()
+	if speed <= 0.0:
+		velocity = Vector2.ZERO  # frozen: don't get pushed around by avoidance
+		return
+	navigation.request_velocity(navigation.move_direction * speed, speed)
+	velocity = navigation.safe_velocity
 
 func reset_state() -> void:
 	stats.health = stats.max_health
