@@ -1,7 +1,7 @@
 class_name GroundPatch
 extends Area2D
 ## Burning ground (Wildfire) or icy ground (Frost Trail). Applies its element to
-## enemies standing on it, then fades out.
+## enemies standing on it (icy ground also damages them), then fades out.
 
 const TICK := 0.5
 const FADE_TIME := 0.4
@@ -44,3 +44,5 @@ func _physics_process(delta: float) -> void:
 			enemy.status.apply_burn(player_stats.burn_dps, player_stats.burn_duration, false, player_stats)
 		else:
 			enemy.status.apply_chill(player_stats.slow_amount, ICE_CHILL_DURATION, player_stats)
+			if player_stats.frost_ground_dps > 0.0:
+				enemy.stats.health -= player_stats.frost_ground_dps * TICK

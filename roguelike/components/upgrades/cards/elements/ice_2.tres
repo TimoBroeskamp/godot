@@ -6,6 +6,6 @@
 script = ExtResource("1_element")
 element = &"ice"
 tier = 2
-changes = {"frost_trail": true, "slow_amount": 0.2}
+changes = {"frost_trail": true, "slow_amount": 0.2, "frost_ground_dps": 1.0}
 title = "Frost Trail"
-description = "Bullets leave icy ground that chills enemies. 20% more slow"
+description = "Bullets leave icy ground that chills enemies and deals 1 dmg/s. 20% more slow"

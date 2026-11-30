@@ -26,6 +26,7 @@ signal pickup_radius_changed(radius: float)
 @export var slow_amount: float = 0.0         ## 0.3 = 30% slower
 @export var slow_duration: float = 0.0
 @export var frost_trail: bool = false        ## bullets leave icy ground
+@export var frost_ground_dps: float = 0.0    ## damage per second to enemies standing on icy ground
 @export var freeze_duration: float = 0.0     ## hitting a chilled enemy freezes it (0 = off)
 @export var shard_count: int = 0             ## chilled enemies burst into this many ice shards on death
 @export var shard_damage_ratio: float = 0.0  ## shard damage relative to a normal bullet
