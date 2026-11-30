@@ -587,9 +587,9 @@ script = ExtResource("1_nn0oq")
 [node name="Stats" type="Node" parent="." unique_id=978262829]
 script = ExtResource("2_ry37w")
 max_health = 10.0
-damage = 2.0
+damage = 1.0
 movement_speed = 250.0
-attack_speed = 10.0
+attack_speed = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=62294256]
 position = Vector2(-8.881784e-16, -5)

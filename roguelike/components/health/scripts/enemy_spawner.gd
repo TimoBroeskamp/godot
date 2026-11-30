@@ -8,7 +8,7 @@ extends Node2D
 
 @export var enemy_pool: Array[enemyWeight] = []          # assign your .tres files here
 @export var difficulty_curve: Curve                     # x: 0-1 normalized time, y: difficulty value
-@export var spawn_budget_curve: Curve                   # x: 0-1 normalized time, y: budget per tick
+@export var spawn_budget_curve: Curve                   # x: 0-1 normalized time, y: budget gained per second
 @export var run_duration: float = 600.0                 # seconds to reach max difficulty
 @export var spawn_interval: float = 0.5                 # seconds between spawn ticks
 
@@ -16,6 +16,10 @@ var elapsed: float = 0.0
 var current_difficulty: float = 0.0
 var pools: Dictionary = {}       # enemyWeight -> Array[Node2D] (per-type pools, since each type differs)
 var spawn_timer: float = 0.0
+var budget: float = 0.0            # saved up between ticks, spent on enemies
+var next_enemy: enemyWeight        # picked but not yet affordable
+
+const MAX_SAVED_BUDGET := 20.0     # don't save up endlessly while pools are full
 
 func _ready() -> void:
 	for data in enemy_pool:
@@ -41,31 +45,37 @@ func _process(delta: float) -> void:
 		_on_spawn_tick(t)
 
 func _on_spawn_tick(t: float) -> void:
-	var budget := spawn_budget_curve.sample(t)
+	# Budget builds up over time, so early on enemies come slowly and expensive
+	# enemies only spawn once enough budget is saved.
+	budget = minf(budget + spawn_budget_curve.sample(t) * spawn_interval, MAX_SAVED_BUDGET)
 	var attempts := 0
-	while budget > 0.0 and attempts < 20:  # attempt cap, avoid infinite loop if pools exhausted
+	while attempts < 20:  # attempt cap, avoid infinite loop if pools exhausted
 		attempts += 1
-		var data := _pick_enemy(current_difficulty)
-		if data == null:
-			break
-		if not _spawn_from_pool(data):
-			continue  # that type's pool was empty, try again / different pick next loop
-		budget -= data.difficulty_cost
+		if next_enemy == null:
+			next_enemy = _pick_enemy(current_difficulty)
+		if next_enemy == null or budget < next_enemy.difficulty_cost:
+			break  # wait for more budget
+		if not _spawn_from_pool(next_enemy):
+			next_enemy = null  # that type's pool was empty, pick again
+			continue
+		budget -= next_enemy.difficulty_cost
+		next_enemy = null
 
 func _pick_enemy(difficulty: float) -> enemyWeight:
 	var valid: Array[enemyWeight] = []
 	var total_weight := 0.0
 	for data in enemy_pool:
-		if difficulty >= data.min_difficulty and difficulty <= data.max_difficulty:
+		var weight := data.weight_at(difficulty)
+		if weight > 0.0:
 			valid.append(data)
-			total_weight += data.spawn_weight
+			total_weight += weight
 
 	if valid.is_empty():
 		return null
 
 	var roll := randf() * total_weight
 	for data in valid:
-		roll -= data.spawn_weight
+		roll -= data.weight_at(difficulty)
 		if roll <= 0.0:
 			return data
 	return valid[-1]

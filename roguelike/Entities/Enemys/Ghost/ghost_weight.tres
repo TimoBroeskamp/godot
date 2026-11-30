@@ -6,7 +6,8 @@
 [resource]
 script = ExtResource("1_l7xgu")
 scene = ExtResource("1_kxoy1")
-min_difficulty = 5.0
+min_difficulty = 1.5
+fade_in = 3.0
 spawn_weight = 2.0
 difficulty_cost = 4.0
 metadata/_custom_type_script = "uid://bdwmhlf2koi80"
