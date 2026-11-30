@@ -4,7 +4,8 @@ extends CharacterBody2D
 signal died(enemy: Node2D)
 
 const XP_GEM = preload("res://components/experience/xp_gem.tscn")
-const STATUS_EFFECTS = preload("res://components/status/status_effects.tscn")
+# Not preloaded: it pulls in Bullet/effect scenes that reference Enemy again (preload cycle)
+const STATUS_EFFECTS_PATH := "res://components/status/status_effects.tscn"
 
 var status: StatusEffects
 
@@ -15,7 +16,7 @@ var status: StatusEffects
 
 func _ready():
 	add_to_group("enemies")
-	status = STATUS_EFFECTS.instantiate()
+	status = load(STATUS_EFFECTS_PATH).instantiate()
 	add_child(status)
 	navigation.setup_avoidance($CollisionShape2D.shape)
 

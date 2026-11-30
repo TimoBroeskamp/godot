@@ -2,10 +2,13 @@ class_name StatusEffects
 extends Node2D
 ## Burn / chill / freeze on an enemy. Added to every Enemy by enemy.gd.
 
-const GROUND_PATCH := preload("res://components/effects/ground_patch.tscn")
-const FIRE_EXPLOSION := preload("res://components/effects/fire_explosion.tscn")
-const BULLET := preload("res://components/items/projectiles/Bullet.tscn")
-const HIT_SPARK := preload("res://components/effects/hit_spark.tscn")
+# Scenes are loaded when needed, not with preload(): Enemy -> StatusEffects ->
+# Bullet / HitSpark -> ... -> Enemy forms preload cycles that leave scenes empty
+# depending on load order. load() is cached, so each file is only read once.
+const GROUND_PATCH_PATH := "res://components/effects/ground_patch.tscn"
+const FIRE_EXPLOSION_PATH := "res://components/effects/fire_explosion.tscn"
+const BULLET_PATH := "res://components/items/projectiles/Bullet.tscn"
+const HIT_SPARK_PATH := "res://components/effects/hit_spark.tscn"
 
 const BURN_TICK := 0.5
 const BURN_TRAIL_INTERVAL := 0.4
@@ -145,7 +148,7 @@ func _process_burn(delta: float) -> void:
 		_trail_timer += delta
 		if _trail_timer >= BURN_TRAIL_INTERVAL:
 			_trail_timer = 0.0
-			var patch: GroundPatch = GROUND_PATCH.instantiate()
+			var patch: GroundPatch = load(GROUND_PATCH_PATH).instantiate()
 			patch.element = &"fire"
 			patch.lifetime = BURN_TRAIL_LIFETIME
 			patch.player_stats = player_stats
@@ -167,7 +170,7 @@ func _shatter(stats: PlayerStats, damage: float) -> float:
 	_update_visuals()
 	for other in ElementFx.enemies_near(get_tree(), enemy.global_position, SHATTER_RADIUS, [enemy]):
 		other.stats.health -= bonus
-	var spark = HIT_SPARK.instantiate()
+	var spark = load(HIT_SPARK_PATH).instantiate()
 	spark.element = &"ice"
 	spark.amount = 24
 	ElementFx.spawn_effect(get_tree(), spark, enemy.global_position)
@@ -176,9 +179,10 @@ func _shatter(stats: PlayerStats, damage: float) -> float:
 
 ## Ice Shards: real bullets flying outwards, so they apply every on-hit effect.
 func _spawn_ice_shards(stats: PlayerStats) -> void:
+	var bullet_scene: PackedScene = load(BULLET_PATH)  # cached after the first load
 	var start_angle := randf() * TAU
 	for i in stats.shard_count:
-		var shard = BULLET.instantiate()
+		var shard = bullet_scene.instantiate()
 		shard.is_shard = true
 		shard.player_stats = stats
 		shard.pierce = stats.pierce
@@ -191,7 +195,7 @@ func _on_enemy_died() -> void:
 	if is_chilled() and player_stats and player_stats.shard_count > 0:
 		_spawn_ice_shards(player_stats)
 	if is_burning() and player_stats and player_stats.explosion_radius > 0.0:
-		var explosion = FIRE_EXPLOSION.instantiate()
+		var explosion = load(FIRE_EXPLOSION_PATH).instantiate()
 		explosion.radius = player_stats.explosion_radius
 		explosion.damage = player_stats.get_total_damage()
 		explosion.player_stats = player_stats
