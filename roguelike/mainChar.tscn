@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://028juhxk32ry" path="res://Entities/Enemys/Slime/slime_weight.tres" id="13_kxat5"]
 [ext_resource type="PackedScene" uid="uid://cb1xqg6tkcb68" path="res://components/health/scenes/HUD/player_experience_bar.tscn" id="14_04dnl"]
 [ext_resource type="Resource" uid="uid://x1rxs8hdscvi" path="res://Entities/Enemys/Ghost/ghost_weight.tres" id="14_ljsbf"]
+[ext_resource type="Resource" path="res://Entities/Enemys/Splitter/splitter_weight.tres" id="15_split"]
 [ext_resource type="PackedScene" uid="uid://cbb36oac3hk81" path="res://components/health/scenes/HUD/player_healthbar.tscn" id="15_42qyd"]
 [ext_resource type="PackedScene" path="res://UI/pause_menu.tscn" id="20_pause"]
 [ext_resource type="PackedScene" path="res://UI/death_screen.tscn" id="21_death"]
@@ -1064,7 +1065,7 @@ navigation_polygon = SubResource("NavigationPolygon_o0kt2")
 [node name="EnemySpawner" parent="." unique_id=1688984499 node_paths=PackedStringArray("nav_region", "player") instance=ExtResource("10_j4wcn")]
 nav_region = NodePath("../NavigationRegion2D")
 player = NodePath("../Player")
-enemy_pool = Array[ExtResource("11_sel7t")]([ExtResource("13_kxat5"), ExtResource("14_ljsbf")])
+enemy_pool = Array[ExtResource("11_sel7t")]([ExtResource("13_kxat5"), ExtResource("14_ljsbf"), ExtResource("15_split")])
 difficulty_curve = SubResource("Curve_ljsbf")
 spawn_budget_curve = SubResource("Curve_sel7t")
 

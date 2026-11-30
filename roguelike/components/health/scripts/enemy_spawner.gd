@@ -22,15 +22,23 @@ var next_enemy: enemyWeight        # picked but not yet affordable
 const MAX_SAVED_BUDGET := 20.0     # don't save up endlessly while pools are full
 
 func _ready() -> void:
+	add_to_group("enemy_spawner")
 	for data in enemy_pool:
-		var pool_array: Array[Node2D] = []
-		for i in pool_size:
-			var enemy : Enemy = data.scene.instantiate()
-			enemy.died.connect(_on_enemy_died.bind(data))
-			_deactivate(enemy)
-			add_child(enemy)
-			pool_array.append(enemy)
-		pools[data] = pool_array
+		_get_pool(data)
+
+## Pool for an enemy type, created on first use (e.g. split-children not in enemy_pool).
+func _get_pool(data: enemyWeight) -> Array[Node2D]:
+	if pools.has(data):
+		return pools[data]
+	var pool_array: Array[Node2D] = []
+	for i in pool_size:
+		var enemy : Enemy = data.scene.instantiate()
+		enemy.died.connect(_on_enemy_died.bind(data))
+		_deactivate(enemy)
+		add_child(enemy)
+		pool_array.append(enemy)
+	pools[data] = pool_array
+	return pool_array
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(player):
@@ -81,13 +89,19 @@ func _pick_enemy(difficulty: float) -> enemyWeight:
 	return valid[-1]
 
 func _spawn_from_pool(data: enemyWeight) -> bool:
-	var pool_array: Array[Node2D] = pools[data]
-	if pool_array.is_empty():
+	if _get_pool(data).is_empty():
 		push_warning("Pool exhausted for %s, consider raising pool_size" % data.scene.resource_path)
 		return false
+	return spawn_at(data, _get_valid_spawn_point())
 
+## Spawns an enemy of this type at a fixed position, without spending budget
+## (used e.g. by splitting enemies). Returns false if that type's pool is empty.
+func spawn_at(data: enemyWeight, pos: Vector2) -> bool:
+	var pool_array := _get_pool(data)
+	if pool_array.is_empty():
+		return false
 	var enemy : Node2D = pool_array.pop_back()
-	enemy.global_position = _get_valid_spawn_point()
+	enemy.global_position = pos
 	_activate(enemy)
 	return true
 
