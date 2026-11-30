@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/stat_upgrade.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+title = "Light Boots"
+description = "+10% Move Speed"
+stat = &"movement_speed"
+amount = 1.1
+mode = 1

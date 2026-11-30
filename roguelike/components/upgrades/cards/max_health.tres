@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/stat_upgrade.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+title = "Vitality"
+description = "+2 Max HP"
+stat = &"max_health"
+amount = 2.0
+mode = 0

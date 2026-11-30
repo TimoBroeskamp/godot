@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cbb36oac3hk81" path="res://components/health/scenes/HUD/player_healthbar.tscn" id="15_42qyd"]
 [ext_resource type="PackedScene" path="res://UI/pause_menu.tscn" id="20_pause"]
 [ext_resource type="PackedScene" path="res://UI/death_screen.tscn" id="21_death"]
+[ext_resource type="PackedScene" path="res://UI/level_up_screen.tscn" id="22_levelup"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_j4wcn"]
 
@@ -1094,3 +1095,5 @@ layout_mode = 2
 [node name="PauseMenu" parent="." instance=ExtResource("20_pause")]
 
 [node name="DeathScreen" parent="." instance=ExtResource("21_death")]
+
+[node name="LevelUpScreen" parent="." instance=ExtResource("22_levelup")]
