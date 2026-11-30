@@ -6,6 +6,7 @@
 script = ExtResource("1_element")
 element = &"fire"
 tier = 0
+rarity = 1
 changes = {"bonus_vs_burning": 0.5}
 title = "Pyromaniac"
 description = "+50% damage against burning enemies"

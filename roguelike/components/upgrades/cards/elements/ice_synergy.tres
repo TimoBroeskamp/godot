@@ -6,6 +6,7 @@
 script = ExtResource("1_element")
 element = &"ice"
 tier = 0
+rarity = 1
 requires_tier = 3
 changes = {"shatter_bonus": 1.5}
 title = "Shatter"

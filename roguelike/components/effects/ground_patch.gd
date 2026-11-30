@@ -41,8 +41,8 @@ func _physics_process(delta: float) -> void:
 		if enemy == null or not enemy.is_active():
 			continue
 		if element == &"fire":
-			enemy.status.apply_burn(player_stats.burn_dps, player_stats.burn_duration, false, player_stats)
+			enemy.status.apply_burn(player_stats.get_burn_dps(), player_stats.burn_duration, false, player_stats)
 		else:
 			enemy.status.apply_chill(player_stats.slow_amount, ICE_CHILL_DURATION, player_stats)
 			if player_stats.frost_ground_dps > 0.0:
-				enemy.stats.health -= player_stats.frost_ground_dps * TICK
+				enemy.stats.health -= player_stats.get_elemental_damage(player_stats.frost_ground_dps) * TICK

@@ -6,6 +6,6 @@
 script = ExtResource("1_element")
 element = &"fire"
 tier = 3
-changes = {"explosion_radius": 60.0}
+changes = {"explosion_radius": 60.0, "explosion_damage": 2.0}
 title = "Combustion"
-description = "Burning enemies explode on death and ignite enemies nearby"
+description = "Burning enemies explode on death (2 dmg) and ignite enemies nearby"

@@ -9,3 +9,4 @@ description = "Bullets pierce +1 enemy"
 stat = &"pierce"
 amount = 1.0
 mode = 0
+rarity = 1

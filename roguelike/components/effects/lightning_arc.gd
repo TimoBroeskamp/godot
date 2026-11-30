@@ -10,7 +10,8 @@ const SPRITE_OFFSET := Vector2(0, -8)  # aim at the body, not the feet
 static func chain(tree: SceneTree, from: Enemy, stats: PlayerStats, damage: float) -> void:
 	var hit: Array = [from]
 	var origin := from
-	var chain_damage := damage * stats.chain_damage_ratio
+	# Part of the bullet hit, plus flat elemental damage (scaled by % damage)
+	var chain_damage := damage * stats.chain_damage_ratio + stats.elemental_damage * stats.damage_multiplier
 	for i in stats.chain_count:
 		var target := ElementFx.nearest_enemy(tree, origin.global_position, stats.chain_range, hit)
 		if target == null:

@@ -75,11 +75,11 @@ func _pick_cards(count: int) -> Array[StatUpgrade]:
 	while picked.size() < count and not pool.is_empty():
 		var total_weight := 0.0
 		for upgrade in pool:
-			total_weight += upgrade.weight
+			total_weight += upgrade.get_weight()
 		var roll := randf() * total_weight
 		var chosen: StatUpgrade = pool[-1]
 		for upgrade in pool:
-			roll -= upgrade.weight
+			roll -= upgrade.get_weight()
 			if roll <= 0.0:
 				chosen = upgrade
 				break

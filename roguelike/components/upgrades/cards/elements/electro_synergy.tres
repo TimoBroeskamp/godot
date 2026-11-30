@@ -6,6 +6,7 @@
 script = ExtResource("1_element")
 element = &"electro"
 tier = 0
+rarity = 1
 changes = {"chain_count": 2}
 title = "Storm Caller"
 description = "Hits jump to +2 more enemies"

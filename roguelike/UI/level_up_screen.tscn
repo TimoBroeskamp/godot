@@ -22,13 +22,14 @@
 [ext_resource type="Resource" path="res://components/upgrades/cards/elements/ice_2.tres" id="el_9"]
 [ext_resource type="Resource" path="res://components/upgrades/cards/elements/ice_3.tres" id="el_10"]
 [ext_resource type="Resource" path="res://components/upgrades/cards/elements/ice_synergy.tres" id="el_11"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elemental_damage.tres" id="card_8"]
 
 [node name="LevelUpScreen" type="CanvasLayer"]
 process_mode = 3
 layer = 10
 visible = false
 script = ExtResource("1_levelup")
-card_pool = Array[ExtResource("2_upgrade")]([ExtResource("card_0"), ExtResource("card_1"), ExtResource("card_2"), ExtResource("card_3"), ExtResource("card_4"), ExtResource("card_5"), ExtResource("card_6"), ExtResource("card_7"), ExtResource("el_0"), ExtResource("el_1"), ExtResource("el_2"), ExtResource("el_3"), ExtResource("el_4"), ExtResource("el_5"), ExtResource("el_6"), ExtResource("el_7"), ExtResource("el_8"), ExtResource("el_9"), ExtResource("el_10"), ExtResource("el_11")])
+card_pool = Array[ExtResource("2_upgrade")]([ExtResource("card_0"), ExtResource("card_1"), ExtResource("card_2"), ExtResource("card_3"), ExtResource("card_4"), ExtResource("card_5"), ExtResource("card_6"), ExtResource("card_7"), ExtResource("el_0"), ExtResource("el_1"), ExtResource("el_2"), ExtResource("el_3"), ExtResource("el_4"), ExtResource("el_5"), ExtResource("el_6"), ExtResource("el_7"), ExtResource("el_8"), ExtResource("el_9"), ExtResource("el_10"), ExtResource("el_11"), ExtResource("card_8")])
 
 [node name="Dim" type="ColorRect" parent="."]
 anchors_preset = 15

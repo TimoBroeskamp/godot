@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_upgrade")
 title = "Sharpened Rounds"
-description = "+20% Damage"
+description = "+20% damage (bullets and elements)"
 stat = &"damage_multiplier"
 amount = 0.2
 mode = 0
+rarity = 1

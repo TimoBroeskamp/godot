@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_upgrade")
 title = "Heavy Rounds"
-description = "+1 Damage"
+description = "+1 bullet damage"
 stat = &"damage"
 amount = 1.0
 mode = 0

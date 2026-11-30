@@ -84,6 +84,8 @@ class PlayerStats {
     pierce : int
     elements : Dictionary
     element_slots : int
+    elemental_damage : float
+    explosion_damage : float
     burn_* / slow_* / freeze_duration
     shard_count / shard_damage_ratio
     shatter_bonus
@@ -97,6 +99,8 @@ class PlayerStats {
     xp_to_next() : int
     add_xp(amount : float)
     get_total_damage() : float
+    get_elemental_damage(base) : float
+    get_burn_dps() : float
     element_level(element) : int
     has_element(element) : bool
     can_add_element() : bool
@@ -222,8 +226,11 @@ class StatUpgrade <<Resource>> {
     amount : float
     mode : Mode (ADD / MULTIPLY)
     weight : float
+    rarity : Rarity (COMMON / RARE / EPIC)
+    requires_element : bool
     --
     is_available(stats) : bool
+    get_weight() : float
     apply(stats : Stats)
 }
 

@@ -17,4 +17,4 @@ func _ready() -> void:
 	for enemy in ElementFx.enemies_near(get_tree(), global_position, radius):
 		enemy.stats.health -= damage
 		if player_stats and enemy.is_active():
-			enemy.status.apply_burn(player_stats.burn_dps, player_stats.burn_duration, false, player_stats)
+			enemy.status.apply_burn(player_stats.get_burn_dps(), player_stats.burn_duration, false, player_stats)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/stat_upgrade.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+title = "Elemental Power"
+description = "+1 elemental damage: burn/s, icy ground/s, each lightning jump and explosions"
+stat = &"elemental_damage"
+amount = 1.0
+mode = 0
+rarity = 1
+requires_element = true

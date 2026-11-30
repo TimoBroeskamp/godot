@@ -14,15 +14,17 @@ signal pickup_radius_changed(radius: float)
 @export var pickup_radius: float = 60.0 : set = set_pickup_radius          ## gem magnet range in px
 
 @export_group("Attack")
-@export var damage_multiplier: float = 1.0 : set = set_damage_multiplier   ## % damage (1.2 = +20%), applied after flat damage
+@export var damage_multiplier: float = 1.0 : set = set_damage_multiplier   ## % damage (1.2 = +20%) for bullets AND elemental damage
 @export var pierce: int = 0 : set = set_pierce                            ## extra enemies a bullet passes through
 
 @export_group("Element")
 @export var element_slots: int = 1           ## how many different elements can be picked (combos later)
+@export var elemental_damage: float = 0.0    ## flat bonus added to every elemental damage (burn/s, icy ground/s, each jump, explosions)
 @export var burn_dps: float = 0.0
 @export var burn_duration: float = 0.0
 @export var burn_trail: bool = false         ## burning enemies leave burning ground
 @export var explosion_radius: float = 0.0    ## burning enemies explode on death (0 = off)
+@export var explosion_damage: float = 0.0    ## base damage of that explosion (elemental)
 @export var slow_amount: float = 0.0         ## 0.3 = 30% slower
 @export var slow_duration: float = 0.0
 @export var frost_trail: bool = false        ## bullets leave icy ground
@@ -74,9 +76,20 @@ func add_xp(amount: float) -> void:
 	xp_changed.emit(xp, xp_to_next())
 
 
-## Flat damage (Stats.damage) scaled by the % bonus.
+## Bullet damage: flat damage (Stats.damage, +1 cards) scaled by % damage.
 func get_total_damage() -> float:
 	return damage * damage_multiplier
+
+
+## Elemental damage: the effect's own base value plus flat elemental damage,
+## scaled by % damage. Used for burn, icy ground, lightning jumps, explosions.
+func get_elemental_damage(base: float) -> float:
+	return (base + elemental_damage) * damage_multiplier
+
+
+## Burn damage per second, including elemental bonuses.
+func get_burn_dps() -> float:
+	return get_elemental_damage(burn_dps) if burn_dps > 0.0 else 0.0
 
 
 func set_xp_gain(value: float) -> void:

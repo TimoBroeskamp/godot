@@ -73,7 +73,7 @@ func on_bullet_hit(stats: PlayerStats, damage: float) -> float:
 		bonus += _shatter(stats, damage)
 
 	if stats.has_element(&"fire"):
-		apply_burn(stats.burn_dps, stats.burn_duration, stats.burn_trail, stats)
+		apply_burn(stats.get_burn_dps(), stats.burn_duration, stats.burn_trail, stats)
 	if stats.has_element(&"ice"):
 		if stats.freeze_duration > 0.0 and chill_time > 0.0 and freeze_time <= 0.0 and _freeze_cooldown <= 0.0:
 			freeze(stats.freeze_duration)
@@ -197,7 +197,7 @@ func _on_enemy_died() -> void:
 	if is_burning() and player_stats and player_stats.explosion_radius > 0.0:
 		var explosion = load(FIRE_EXPLOSION_PATH).instantiate()
 		explosion.radius = player_stats.explosion_radius
-		explosion.damage = player_stats.get_total_damage()
+		explosion.damage = player_stats.get_elemental_damage(player_stats.explosion_damage)
 		explosion.player_stats = player_stats
 		ElementFx.spawn_effect(get_tree(), explosion, enemy.global_position)
 	flames.emitting = false
