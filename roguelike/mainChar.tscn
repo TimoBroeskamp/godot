@@ -1067,7 +1067,6 @@ player = NodePath("../Player")
 enemy_pool = Array[ExtResource("11_sel7t")]([ExtResource("13_kxat5"), ExtResource("14_ljsbf")])
 difficulty_curve = SubResource("Curve_ljsbf")
 spawn_budget_curve = SubResource("Curve_sel7t")
-run_duration = 600.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=877520715]
 offset = Vector2(20, 20)
@@ -1093,8 +1092,8 @@ layout_mode = 2
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
 
-[node name="PauseMenu" parent="." instance=ExtResource("20_pause")]
+[node name="PauseMenu" parent="." unique_id=897329838 instance=ExtResource("20_pause")]
 
-[node name="DeathScreen" parent="." instance=ExtResource("21_death")]
+[node name="DeathScreen" parent="." unique_id=409166449 instance=ExtResource("21_death")]
 
-[node name="LevelUpScreen" parent="." instance=ExtResource("22_levelup")]
+[node name="LevelUpScreen" parent="." unique_id=2125167371 instance=ExtResource("22_levelup")]

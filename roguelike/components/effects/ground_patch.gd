@@ -43,4 +43,4 @@ func _physics_process(delta: float) -> void:
 		if element == &"fire":
 			enemy.status.apply_burn(player_stats.burn_dps, player_stats.burn_duration, false, player_stats)
 		else:
-			enemy.status.apply_chill(player_stats.slow_amount, ICE_CHILL_DURATION)
+			enemy.status.apply_chill(player_stats.slow_amount, ICE_CHILL_DURATION, player_stats)

@@ -4,12 +4,16 @@ const HIT_SPARK := preload("res://components/effects/hit_spark.tscn")
 const GROUND_PATCH := preload("res://components/effects/ground_patch.tscn")
 const FROST_TRAIL_SPACING := 24.0
 const FROST_TRAIL_LIFETIME := 2.0
+const SHARD_DESPAWN_TIME := 0.35
+const SHARD_SPEED := 300
+const SHARD_SCALE := 0.6
 
 @export var speed :int = 400
 var target_position: Vector2
-var despawn_time :int = 2
+var despawn_time: float = 2.0
 var pierce := 0  ## how many extra enemies this bullet passes through; set by Gun
 var player_stats: PlayerStats  ## set by Gun: element + bonus damage values
+var is_shard := false  ## Ice Shards: short-range, no frost trail
 var _hits := 0
 var _element: StringName = &""
 var _frost_distance := 0.0
@@ -22,7 +26,7 @@ var _frost_distance := 0.0
 func _physics_process(delta: float) -> void:
 	var step := target_position * speed * delta
 	position += step
-	if player_stats and player_stats.frost_trail and player_stats.has_element(&"ice"):
+	if not is_shard and player_stats and player_stats.frost_trail and player_stats.has_element(&"ice"):
 		_frost_distance += step.length()
 		if _frost_distance >= FROST_TRAIL_SPACING:
 			_frost_distance = 0.0
@@ -37,6 +41,11 @@ func _ready() -> void:
 	hitbox.area_entered.connect(_on_hitbox_area_entered)
 	if player_stats:
 		_element = player_stats.primary_element()
+	if is_shard:
+		despawn_time = SHARD_DESPAWN_TIME
+		speed = SHARD_SPEED
+		scale = Vector2.ONE * SHARD_SCALE
+		_element = &"ice"
 	if _element != &"":
 		ElementFx.configure_trail(trail, _element)
 		trail.emitting = true

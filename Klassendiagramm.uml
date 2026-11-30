@@ -85,7 +85,9 @@ class PlayerStats {
     elements : Dictionary
     element_slots : int
     burn_* / slow_* / freeze_duration
-    chain_* / bonus_vs_*
+    shard_count / shard_damage_ratio
+    shatter_bonus
+    chain_* / bonus_vs_burning
     taken_upgrades : Array[String]
     --
     <<signal>> xp_changed(xp, needed)
@@ -193,6 +195,7 @@ class Bullet {
     despawn_time : int
     pierce : int
     player_stats : PlayerStats
+    is_shard : bool
     --
     _ready()
     _physics_process()
@@ -227,6 +230,7 @@ class StatUpgrade <<Resource>> {
 class ElementUpgrade <<Resource>> {
     element : StringName
     tier : int
+    requires_tier : int
     changes : Dictionary
     --
     is_available(stats) : bool
@@ -247,6 +251,8 @@ class StatusEffects {
     freeze()
     speed_multiplier() : float
     reset()
+    _shatter()
+    _spawn_ice_shards()
 }
 
 class ElementFx <<static>> {
@@ -322,6 +328,7 @@ Bullet ..> GroundPatch : Frost Trail
 Bullet ..> HitSpark : erzeugt
 StatusEffects ..> GroundPatch : Wildfire
 StatusEffects ..> FireExplosion : Combustion
+StatusEffects ..> Bullet : Ice Shards
 FireExplosion ..> StatusEffects : entzündet
 GroundPatch ..> StatusEffects : brennt / kühlt
 LightningArc ..> Enemy : springt über

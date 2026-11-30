@@ -6,6 +6,6 @@
 script = ExtResource("1_element")
 element = &"ice"
 tier = 3
-changes = {"freeze_duration": 1.5}
+changes = {"freeze_duration": 1.5, "shard_count": 6, "shard_damage_ratio": 1.0}
 title = "Deep Freeze"
-description = "Hitting a chilled enemy freezes it for 1.5s"
+description = "Hitting a chilled enemy freezes it for 1.5s. Chilled enemies burst into 6 ice shards on death"

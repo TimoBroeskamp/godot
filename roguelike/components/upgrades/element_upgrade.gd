@@ -5,6 +5,7 @@ extends StatUpgrade
 
 @export var element: StringName = &"fire"
 @export var tier: int = 1                ## 1-3 = element tier, 0 = synergy card (offered once)
+@export var requires_tier: int = 1       ## synergy cards: element tier needed before it is offered
 @export var changes: Dictionary = {}     ## PlayerStats property -> amount to add (bools are set)
 
 
@@ -13,7 +14,7 @@ func is_available(stats: PlayerStats) -> bool:
 		return false
 	var current := stats.element_level(element)
 	if tier == 0:
-		return current >= 1
+		return current >= requires_tier
 	if tier == 1:
 		return current == 0 and stats.can_add_element()
 	return current == tier - 1

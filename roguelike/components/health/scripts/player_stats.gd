@@ -27,12 +27,14 @@ signal pickup_radius_changed(radius: float)
 @export var slow_duration: float = 0.0
 @export var frost_trail: bool = false        ## bullets leave icy ground
 @export var freeze_duration: float = 0.0     ## hitting a chilled enemy freezes it (0 = off)
+@export var shard_count: int = 0             ## chilled enemies burst into this many ice shards on death
+@export var shard_damage_ratio: float = 0.0  ## shard damage relative to a normal bullet
+@export var shatter_bonus: float = 0.0       ## hitting a frozen enemy breaks the ice: +X damage, splashes nearby
 @export var chain_count: int = 0             ## electro: extra enemies a hit jumps to
 @export var chain_damage_ratio: float = 0.0
 @export var chain_range: float = 0.0
 @export var chain_bounce: bool = false       ## jumps go target -> target instead of all from the first
 @export var bonus_vs_burning: float = 0.0    ## 0.5 = +50% damage vs burning enemies
-@export var bonus_vs_chilled: float = 0.0    ## vs chilled or frozen enemies
 
 var level := 1
 var xp := 0.0

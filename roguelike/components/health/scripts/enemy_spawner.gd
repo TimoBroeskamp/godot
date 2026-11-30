@@ -108,6 +108,11 @@ func _get_valid_spawn_point() -> Vector2:
 	return best_point
 
 func _on_enemy_died(enemy: Node2D, data: enemyWeight) -> void:
+	# Deaths usually happen inside a physics callback (hurtbox area_entered),
+	# where collision objects must not be disabled, so return it to the pool deferred.
+	_return_to_pool.call_deferred(enemy, data)
+
+func _return_to_pool(enemy: Node2D, data: enemyWeight) -> void:
 	_deactivate(enemy)
 	pools[data].append(enemy)
 

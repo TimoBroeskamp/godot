@@ -4,16 +4,19 @@ extends Node2D
 
 const GROUND_PATCH := preload("res://components/effects/ground_patch.tscn")
 const FIRE_EXPLOSION := preload("res://components/effects/fire_explosion.tscn")
+const BULLET := preload("res://components/items/projectiles/Bullet.tscn")
+const HIT_SPARK := preload("res://components/effects/hit_spark.tscn")
 
 const BURN_TICK := 0.5
 const BURN_TRAIL_INTERVAL := 0.4
 const BURN_TRAIL_LIFETIME := 1.5
 const FREEZE_COOLDOWN := 1.0   # time after a freeze before the enemy can be frozen again
+const SHATTER_RADIUS := 40.0
 const CHILL_TINT := Color(0.7, 0.85, 1.0)
 const FREEZE_TINT := Color(0.45, 0.65, 1.0)
 
 var enemy: Enemy
-var player_stats: PlayerStats  # who applied the burn (for Wildfire / Combustion values)
+var player_stats: PlayerStats  # who applied the last status (for Combustion / Ice Shards values)
 
 var burn_dps := 0.0
 var burn_time := 0.0
@@ -56,21 +59,22 @@ func speed_multiplier() -> float:
 	return 1.0
 
 
-## Called by a bullet on hit. Applies the player's elements and returns the
-## bonus damage from synergy cards (Pyromaniac / Shatter).
+## Called by a bullet (or ice shard) on hit. Applies the player's elements and
+## returns the bonus damage from synergy cards (Pyromaniac / Shatter).
 func on_bullet_hit(stats: PlayerStats, damage: float) -> float:
+	player_stats = stats
 	var bonus := 0.0
 	if is_burning():
 		bonus += damage * stats.bonus_vs_burning
-	if is_chilled():
-		bonus += damage * stats.bonus_vs_chilled
+	if freeze_time > 0.0 and stats.shatter_bonus > 0.0:
+		bonus += _shatter(stats, damage)
 
 	if stats.has_element(&"fire"):
 		apply_burn(stats.burn_dps, stats.burn_duration, stats.burn_trail, stats)
 	if stats.has_element(&"ice"):
 		if stats.freeze_duration > 0.0 and chill_time > 0.0 and freeze_time <= 0.0 and _freeze_cooldown <= 0.0:
 			freeze(stats.freeze_duration)
-		apply_chill(stats.slow_amount, stats.slow_duration)
+		apply_chill(stats.slow_amount, stats.slow_duration, stats)
 	return bonus
 
 
@@ -84,11 +88,13 @@ func apply_burn(dps: float, duration: float, trail: bool, source: PlayerStats) -
 	flames.emitting = true
 
 
-func apply_chill(amount: float, duration: float) -> void:
+func apply_chill(amount: float, duration: float, source: PlayerStats = null) -> void:
 	if amount <= 0.0 or duration <= 0.0:
 		return
 	slow = maxf(slow, amount)
 	chill_time = maxf(chill_time, duration)
+	if source:
+		player_stats = source
 	_update_visuals()
 
 
@@ -153,7 +159,37 @@ func _process_burn(delta: float) -> void:
 		flames.emitting = false
 
 
+## Shatter: breaks the freeze for bonus damage that also hits enemies right next to it.
+func _shatter(stats: PlayerStats, damage: float) -> float:
+	var bonus := damage * stats.shatter_bonus
+	freeze_time = 0.0
+	_freeze_cooldown = FREEZE_COOLDOWN
+	_update_visuals()
+	for other in ElementFx.enemies_near(get_tree(), enemy.global_position, SHATTER_RADIUS, [enemy]):
+		other.stats.health -= bonus
+	var spark = HIT_SPARK.instantiate()
+	spark.element = &"ice"
+	spark.amount = 24
+	ElementFx.spawn_effect(get_tree(), spark, enemy.global_position)
+	return bonus
+
+
+## Ice Shards: real bullets flying outwards, so they apply every on-hit effect.
+func _spawn_ice_shards(stats: PlayerStats) -> void:
+	var start_angle := randf() * TAU
+	for i in stats.shard_count:
+		var shard = BULLET.instantiate()
+		shard.is_shard = true
+		shard.player_stats = stats
+		shard.pierce = stats.pierce
+		shard.target_position = Vector2.RIGHT.rotated(start_angle + TAU * i / stats.shard_count)
+		shard.get_node("HitBox").damage = stats.get_total_damage() * stats.shard_damage_ratio
+		ElementFx.spawn_effect(get_tree(), shard, enemy.global_position)
+
+
 func _on_enemy_died() -> void:
+	if is_chilled() and player_stats and player_stats.shard_count > 0:
+		_spawn_ice_shards(player_stats)
 	if is_burning() and player_stats and player_stats.explosion_radius > 0.0:
 		var explosion = FIRE_EXPLOSION.instantiate()
 		explosion.radius = player_stats.explosion_radius
