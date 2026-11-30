@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ElementUpgrade" format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/element_upgrade.gd" id="1_element"]
+
+[resource]
+script = ExtResource("1_element")
+element = &"ice"
+tier = 1
+changes = {"slow_amount": 0.3, "slow_duration": 2.0}
+title = "Frost Rounds"
+description = "Bullets chill enemies: 30% slower for 2s"

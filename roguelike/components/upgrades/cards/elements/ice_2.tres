@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ElementUpgrade" format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/element_upgrade.gd" id="1_element"]
+
+[resource]
+script = ExtResource("1_element")
+element = &"ice"
+tier = 2
+changes = {"frost_trail": true, "slow_amount": 0.2}
+title = "Frost Trail"
+description = "Bullets leave icy ground that chills enemies. 20% more slow"

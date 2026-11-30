@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ElementUpgrade" format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/element_upgrade.gd" id="1_element"]
+
+[resource]
+script = ExtResource("1_element")
+element = &"ice"
+tier = 3
+changes = {"freeze_duration": 1.5}
+title = "Deep Freeze"
+description = "Hitting a chilled enemy freezes it for 1.5s"

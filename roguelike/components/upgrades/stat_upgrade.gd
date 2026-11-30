@@ -14,6 +14,11 @@ enum Mode { ADD, MULTIPLY }
 @export var weight: float = 1.0               ## relative chance to be offered
 
 
+## Whether this card may be offered right now. Overridden by ElementUpgrade.
+func is_available(_stats: PlayerStats) -> bool:
+	return true
+
+
 func apply(stats: Stats) -> void:
 	var old_value: float = stats.get(stat)
 	var new_value := old_value + amount if mode == Mode.ADD else old_value * amount

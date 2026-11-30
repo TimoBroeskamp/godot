@@ -11,3 +11,5 @@ func setup(upgrade: StatUpgrade) -> void:
 	description_label.text = upgrade.description
 	icon_rect.texture = upgrade.icon
 	icon_rect.visible = upgrade.icon != null
+	if upgrade is ElementUpgrade:
+		title_label.add_theme_color_override("font_color", ElementFx.color(upgrade.element))

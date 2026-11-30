@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ElementUpgrade" format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/element_upgrade.gd" id="1_element"]
+
+[resource]
+script = ExtResource("1_element")
+element = &"fire"
+tier = 1
+changes = {"burn_dps": 1.0, "burn_duration": 3.0}
+title = "Fire Rounds"
+description = "Bullets set enemies on fire: 1 dmg/s for 3s"

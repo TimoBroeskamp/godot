@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/effects/fire_explosion.gd" id="1_explosion"]
+
+[node name="FireExplosion" type="Node2D"]
+z_index = 2
+script = ExtResource("1_explosion")
+
+[node name="Burst" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 40
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+damping_min = 150.0
+damping_max = 250.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0

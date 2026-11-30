@@ -10,13 +10,25 @@
 [ext_resource type="Resource" path="res://components/upgrades/cards/pickup_radius.tres" id="card_5"]
 [ext_resource type="Resource" path="res://components/upgrades/cards/pierce.tres" id="card_6"]
 [ext_resource type="Resource" path="res://components/upgrades/cards/xp_gain.tres" id="card_7"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/electro_1.tres" id="el_0"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/electro_2.tres" id="el_1"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/electro_3.tres" id="el_2"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/electro_synergy.tres" id="el_3"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/fire_1.tres" id="el_4"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/fire_2.tres" id="el_5"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/fire_3.tres" id="el_6"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/fire_synergy.tres" id="el_7"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/ice_1.tres" id="el_8"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/ice_2.tres" id="el_9"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/ice_3.tres" id="el_10"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/elements/ice_synergy.tres" id="el_11"]
 
 [node name="LevelUpScreen" type="CanvasLayer"]
 process_mode = 3
 layer = 10
 visible = false
 script = ExtResource("1_levelup")
-card_pool = Array[ExtResource("2_upgrade")]([ExtResource("card_0"), ExtResource("card_1"), ExtResource("card_2"), ExtResource("card_3"), ExtResource("card_4"), ExtResource("card_5"), ExtResource("card_6"), ExtResource("card_7")])
+card_pool = Array[ExtResource("2_upgrade")]([ExtResource("card_0"), ExtResource("card_1"), ExtResource("card_2"), ExtResource("card_3"), ExtResource("card_4"), ExtResource("card_5"), ExtResource("card_6"), ExtResource("card_7"), ExtResource("el_0"), ExtResource("el_1"), ExtResource("el_2"), ExtResource("el_3"), ExtResource("el_4"), ExtResource("el_5"), ExtResource("el_6"), ExtResource("el_7"), ExtResource("el_8"), ExtResource("el_9"), ExtResource("el_10"), ExtResource("el_11")])
 
 [node name="Dim" type="ColorRect" parent="."]
 anchors_preset = 15

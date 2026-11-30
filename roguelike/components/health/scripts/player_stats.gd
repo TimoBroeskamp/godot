@@ -17,8 +17,44 @@ signal pickup_radius_changed(radius: float)
 @export var damage_multiplier: float = 1.0 : set = set_damage_multiplier   ## % damage (1.2 = +20%), applied after flat damage
 @export var pierce: int = 0 : set = set_pierce                            ## extra enemies a bullet passes through
 
+@export_group("Element")
+@export var element_slots: int = 1           ## how many different elements can be picked (combos later)
+@export var burn_dps: float = 0.0
+@export var burn_duration: float = 0.0
+@export var burn_trail: bool = false         ## burning enemies leave burning ground
+@export var explosion_radius: float = 0.0    ## burning enemies explode on death (0 = off)
+@export var slow_amount: float = 0.0         ## 0.3 = 30% slower
+@export var slow_duration: float = 0.0
+@export var frost_trail: bool = false        ## bullets leave icy ground
+@export var freeze_duration: float = 0.0     ## hitting a chilled enemy freezes it (0 = off)
+@export var chain_count: int = 0             ## electro: extra enemies a hit jumps to
+@export var chain_damage_ratio: float = 0.0
+@export var chain_range: float = 0.0
+@export var chain_bounce: bool = false       ## jumps go target -> target instead of all from the first
+@export var bonus_vs_burning: float = 0.0    ## 0.5 = +50% damage vs burning enemies
+@export var bonus_vs_chilled: float = 0.0    ## vs chilled or frozen enemies
+
 var level := 1
 var xp := 0.0
+var elements: Dictionary = {}                ## StringName element -> tier
+var taken_upgrades: Array[String] = []       ## resource paths of one-time cards already picked
+
+
+func element_level(element: StringName) -> int:
+	return elements.get(element, 0)
+
+
+func has_element(element: StringName) -> bool:
+	return element_level(element) > 0
+
+
+func can_add_element() -> bool:
+	return elements.size() < element_slots
+
+
+## The first element picked (used for bullet visuals), or &"" if none.
+func primary_element() -> StringName:
+	return elements.keys()[0] if not elements.is_empty() else &""
 
 
 func xp_to_next() -> int:

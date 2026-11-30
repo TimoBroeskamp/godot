@@ -53,7 +53,10 @@ func _on_card_chosen(upgrade: StatUpgrade) -> void:
 
 ## Weighted random pick of `count` different cards.
 func _pick_cards(count: int) -> Array[StatUpgrade]:
-	var pool := card_pool.duplicate()
+	var pool: Array[StatUpgrade] = []
+	for upgrade in card_pool:
+		if upgrade.is_available(_stats):
+			pool.append(upgrade)
 	var picked: Array[StatUpgrade] = []
 	while picked.size() < count and not pool.is_empty():
 		var total_weight := 0.0

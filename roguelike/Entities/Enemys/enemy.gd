@@ -4,6 +4,9 @@ extends CharacterBody2D
 signal died(enemy: Node2D)
 
 const XP_GEM = preload("res://components/experience/xp_gem.tscn")
+const STATUS_EFFECTS = preload("res://components/status/status_effects.tscn")
+
+var status: StatusEffects
 
 @onready var navigation = $Navigation
 @onready var hitbox: HitBox = $HitBox
@@ -11,6 +14,10 @@ const XP_GEM = preload("res://components/experience/xp_gem.tscn")
 @onready var health_bar = $Healthbar
 
 func _ready():
+	add_to_group("enemies")
+	status = STATUS_EFFECTS.instantiate()
+	add_child(status)
+
 	health_bar.init_health(stats.max_health)
 	
 	stats.health_changed.connect(func(_diff):
@@ -44,9 +51,14 @@ func _physics_process(_delta: float) -> void:
 
 # Movement
 func move_to_player() -> void:
-	velocity = navigation.move_direction * stats.movement_speed
+	velocity = navigation.move_direction * stats.movement_speed * status.speed_multiplier()
 
 func reset_state() -> void:
 	stats.health = stats.max_health
+	status.reset()
 	# reset anim state, velocity, current nav target, any timers here too
 	velocity = Vector2.ZERO
+
+## Alive and spawned (pooled enemies are hidden while inactive).
+func is_active() -> bool:
+	return visible and stats.health > 0.0
