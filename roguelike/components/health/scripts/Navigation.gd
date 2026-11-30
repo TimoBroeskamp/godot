@@ -10,7 +10,8 @@ func _ready():
 	nav_agent.target_desired_distance = 4
 
 func _physics_process(_delta):
-	if player == null:
+	if not is_instance_valid(player):
+		move_direction = Vector2.ZERO
 		return
 	
 	nav_agent.target_position = player.global_position

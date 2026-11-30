@@ -7,7 +7,8 @@ func _ready() -> void:
 	stats.health_depleted.connect(_on_death)
 
 func _on_death() -> void:
-	queue_free()
+	# Stop player input; the DeathScreen pauses the game and shows the menu
+	set_physics_process(false)
 
 
 func _physics_process(delta: float) -> void:

@@ -8,4 +8,4 @@ func shoot() -> void:
 	var new_bullet = BULLET.instantiate()
 	new_bullet.position = marker_2d.global_position
 	new_bullet.target_position = (get_global_mouse_position() - marker_2d.global_position).normalized()
-	GlobalData.World.add_child(new_bullet)
+	get_tree().current_scene.add_child(new_bullet)
