@@ -1,48 +1,41 @@
 [gd_scene format=3 uid="uid://cb1xqg6tkcb68"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qysqr"]
+[ext_resource type="Script" path="res://components/health/scripts/HUD/player_experience_bar.gd" id="1_xpbar"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inmiq"]
-bg_color = Color(0.8, 0.12941177, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qysqr"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0x0r"]
-bg_color = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.3, 0.85, 1, 1)
 
-[node name="Control" type="Control" unique_id=1150418983]
+[node name="Control" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 241.0
-offset_bottom = 33.0
+offset_bottom = 12.0
+script = ExtResource("1_xpbar")
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=677715773]
-z_index = 1
+[node name="ProgressBar" type="ProgressBar" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/background = SubResource("StyleBoxEmpty_qysqr")
-theme_override_styles/fill = SubResource("StyleBoxFlat_inmiq")
-value = 60.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
 show_percentage = false
 
-[node name="ProgressBar" type="ProgressBar" parent="ProgressBar" unique_id=1551965784]
-z_index = -1
+[node name="LevelLabel" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_qysqr")
-theme_override_styles/fill = SubResource("StyleBoxFlat_y0x0r")
-value = 80.0
-show_percentage = false
-
-[node name="Timer" type="Timer" parent="ProgressBar" unique_id=17058887]
-wait_time = 0.3
-one_shot = true
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 8
+text = "Lv 1"
+horizontal_alignment = 1
+vertical_alignment = 1

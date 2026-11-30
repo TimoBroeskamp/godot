@@ -59,6 +59,7 @@ collision_layer = 4
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_dqhbe")
+xp_value = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469705053]
 shape = SubResource("CapsuleShape2D_u33sy")
