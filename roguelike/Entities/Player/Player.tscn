@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bxhjin8jclsyl" path="res://components/health/scripts/hurtbox.gd" id="1_jynvv"]
 [ext_resource type="Script" uid="uid://dqf6ry80o7rrl" path="res://Entities/Player/Player.gd" id="1_nn0oq"]
-[ext_resource type="Script" uid="uid://cy2lwblrxhlg1" path="res://components/health/scripts/stats.gd" id="2_ry37w"]
-[ext_resource type="Script" path="res://components/experience/experience.gd" id="10_exp"]
+[ext_resource type="Script" path="res://components/health/scripts/player_stats.gd" id="2_ry37w"]
 [ext_resource type="Script" path="res://components/experience/pickup_area.gd" id="11_pickup"]
 [ext_resource type="Texture2D" uid="uid://duydunj5q2ruc" path="res://Assets/Character/Idle/idle.png" id="4_cfvty"]
 [ext_resource type="Texture2D" uid="uid://b6vipm1qssdtl" path="res://Assets/Character/Walk/walk.png" id="5_hmggr"]
@@ -591,7 +590,6 @@ max_health = 10.0
 damage = 2.0
 movement_speed = 250.0
 attack_speed = 10.0
-metadata/_custom_type_script = "uid://cy2lwblrxhlg1"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=62294256]
 position = Vector2(-8.881784e-16, -5)
@@ -616,9 +614,6 @@ metadata/_custom_type_script = "uid://bxhjin8jclsyl"
 position = Vector2(-0.13586932, -24.499998)
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_lmeus")
-
-[node name="Experience" type="Node" parent="."]
-script = ExtResource("10_exp")
 
 [node name="PickupArea" type="Area2D" parent="."]
 scale = Vector2(0.27174, 1)

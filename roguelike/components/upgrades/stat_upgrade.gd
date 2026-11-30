@@ -8,7 +8,7 @@ enum Mode { ADD, MULTIPLY }
 @export var title: String = ""
 @export_multiline var description: String = ""
 @export var icon: Texture2D
-@export var stat: StringName = &"max_health"  ## property name on Stats
+@export var stat: StringName = &"max_health"  ## property name on Stats / PlayerStats
 @export var amount: float = 1.0               ## ADD: +amount, MULTIPLY: x amount (1.2 = +20%)
 @export var mode: Mode = Mode.ADD
 @export var weight: float = 1.0               ## relative chance to be offered

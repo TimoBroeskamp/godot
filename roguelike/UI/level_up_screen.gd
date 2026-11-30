@@ -8,7 +8,7 @@ const CHOICES := 3
 
 @onready var card_row: HBoxContainer = %CardRow
 
-var _stats: Stats
+var _stats: PlayerStats
 var _pending_levels := 0
 
 
@@ -17,8 +17,7 @@ func _ready() -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	if player:
 		_stats = player.get_node("Stats")
-		var experience: Experience = player.get_node("Experience")
-		experience.leveled_up.connect(_on_leveled_up)
+		_stats.leveled_up.connect(_on_leveled_up)
 
 
 func _on_leveled_up(_new_level: int) -> void:

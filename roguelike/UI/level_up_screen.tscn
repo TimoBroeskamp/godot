@@ -2,17 +2,21 @@
 
 [ext_resource type="Script" path="res://UI/level_up_screen.gd" id="1_levelup"]
 [ext_resource type="Script" path="res://components/upgrades/stat_upgrade.gd" id="2_upgrade"]
-[ext_resource type="Resource" path="res://components/upgrades/cards/max_health.tres" id="3_hp"]
-[ext_resource type="Resource" path="res://components/upgrades/cards/damage.tres" id="4_dmg"]
-[ext_resource type="Resource" path="res://components/upgrades/cards/attack_speed.tres" id="5_as"]
-[ext_resource type="Resource" path="res://components/upgrades/cards/movement_speed.tres" id="6_ms"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/attack_speed.tres" id="card_0"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/damage_percent.tres" id="card_1"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/flat_damage.tres" id="card_2"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/max_health.tres" id="card_3"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/movement_speed.tres" id="card_4"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/pickup_radius.tres" id="card_5"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/pierce.tres" id="card_6"]
+[ext_resource type="Resource" path="res://components/upgrades/cards/xp_gain.tres" id="card_7"]
 
 [node name="LevelUpScreen" type="CanvasLayer"]
 process_mode = 3
 layer = 10
 visible = false
 script = ExtResource("1_levelup")
-card_pool = Array[ExtResource("2_upgrade")]([ExtResource("3_hp"), ExtResource("4_dmg"), ExtResource("5_as"), ExtResource("6_ms")])
+card_pool = Array[ExtResource("2_upgrade")]([ExtResource("card_0"), ExtResource("card_1"), ExtResource("card_2"), ExtResource("card_3"), ExtResource("card_4"), ExtResource("card_5"), ExtResource("card_6"), ExtResource("card_7")])
 
 [node name="Dim" type="ColorRect" parent="."]
 anchors_preset = 15

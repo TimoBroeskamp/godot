@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_upgrade")
-title = "Sharpened Rounds"
-description = "+20% Damage"
-stat = &"damage"
-amount = 1.2
-mode = 1
+title = "Piercing Rounds"
+description = "Bullets pierce +1 enemy"
+stat = &"pierce"
+amount = 1.0
+mode = 0

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cnn2g4mtwdcwc"]
 
-[ext_resource type="Script" uid="uid://cy2lwblrxhlg1" path="res://components/health/scripts/stats.gd" id="1_2rch3"]
+[ext_resource type="Script" path="res://components/health/scripts/enemy_stats.gd" id="1_2rch3"]
 [ext_resource type="Script" uid="uid://n5yh48xc6gxj" path="res://Entities/Enemys/Ghost/ghost.gd" id="1_dqhbe"]
 [ext_resource type="Texture2D" uid="uid://d20db1q8afhkx" path="res://Assets/Ghost/Ghost-move-down-animation.png" id="2_nam8j"]
 [ext_resource type="PackedScene" uid="uid://c2aa3pkgxkjxw" path="res://components/health/scenes/Navigation.tscn" id="3_kyf8m"]
@@ -59,7 +59,6 @@ collision_layer = 4
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_dqhbe")
-xp_value = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469705053]
 shape = SubResource("CapsuleShape2D_u33sy")
@@ -68,7 +67,7 @@ shape = SubResource("CapsuleShape2D_u33sy")
 script = ExtResource("1_2rch3")
 max_health = 20.0
 damage = 2.0
-metadata/_custom_type_script = "uid://cy2lwblrxhlg1"
+xp_value = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1050294775]
 scale = Vector2(1.8, 1.8)

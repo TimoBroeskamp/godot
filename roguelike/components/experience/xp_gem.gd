@@ -21,9 +21,9 @@ func _physics_process(delta: float) -> void:
 	_speed += ACCELERATION * delta
 	var to_target := _target.global_position - global_position
 	if to_target.length() <= maxf(COLLECT_DISTANCE, _speed * delta):
-		var experience := _target.get_node_or_null("Experience") as Experience
-		if experience:
-			experience.add_xp(value)
+		var stats := _target.get_node_or_null("Stats") as PlayerStats
+		if stats:
+			stats.add_xp(value)
 		queue_free()
 		return
 	global_position += to_target.normalized() * _speed * delta

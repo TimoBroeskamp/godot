@@ -5,11 +5,9 @@ signal died(enemy: Node2D)
 
 const XP_GEM = preload("res://components/experience/xp_gem.tscn")
 
-@export var xp_value: int = 1
-
 @onready var navigation = $Navigation
 @onready var hitbox: HitBox = $HitBox
-@onready var stats: Stats = $Stats
+@onready var stats: EnemyStats = $Stats
 @onready var health_bar = $Healthbar
 
 func _ready():
@@ -32,10 +30,10 @@ func _on_death() -> void:
 	died.emit(self)
 
 func _drop_xp() -> void:
-	if xp_value <= 0:
+	if stats.xp_value <= 0:
 		return
 	var gem: XpGem = XP_GEM.instantiate()
-	gem.value = xp_value
+	gem.value = stats.xp_value
 	gem.position = global_position  # World root sits at the origin
 	# Deferred: we're inside a physics callback (hurtbox area_entered)
 	get_tree().current_scene.add_child.call_deferred(gem)
