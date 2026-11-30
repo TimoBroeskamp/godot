@@ -16,6 +16,8 @@ rectangle "Game" {
 
 ' ---------- Entities ----------
 class Player {
+    stats : PlayerStats
+    --
     _ready()
     _on_death()
     _physics_process()
@@ -24,10 +26,13 @@ class Player {
 }
 
 abstract class Enemy {
-    <<signal>> died(enemy)
+    stats : EnemyStats
     --
+    <<signal>> died(enemy)
+    ..
     _ready()
     _on_death()
+    _drop_xp()
     _physics_process()
     move_to_player()
     reset_state()
@@ -65,6 +70,32 @@ class Stats {
     set_attack_speed()
     get_attack_speed()
 }
+
+class PlayerStats {
+    level : int
+    xp : float
+    base_xp : float
+    xp_growth : float
+    xp_gain : float
+    pickup_radius : float
+    damage_multiplier : float
+    pierce : int
+    --
+    <<signal>> xp_changed(xp, needed)
+    <<signal>> leveled_up(new_level)
+    <<signal>> pickup_radius_changed(radius)
+    ..
+    xp_to_next() : int
+    add_xp(amount : float)
+    get_total_damage() : float
+}
+
+class EnemyStats {
+    xp_value : int
+}
+
+Stats <|-- PlayerStats
+Stats <|-- EnemyStats
 
 class HitBox {
     damage : float
@@ -121,6 +152,19 @@ class enemyWeight {
     difficulty_cost : float
 }
 
+' ---------- Erfahrung ----------
+class XpGem {
+    value : int
+    --
+    attract_to(target)
+    _physics_process()
+}
+
+class PickupArea {
+    _ready()
+    _on_area_entered()
+}
+
 ' ---------- Waffen ----------
 class GunNode2D {
     can_shoot : bool
@@ -130,16 +174,18 @@ class GunNode2D {
 }
 
 class Gun {
-    shoot()
+    shoot(damage : float, pierce : int)
 }
 
 class Bullet {
     speed : int
     target_position : Vector2
     despawn_time : int
+    pierce : int
     --
     _ready()
     _physics_process()
+    _on_hitbox_area_entered()
 }
 
 abstract class Weapon <<geplant>> {
@@ -151,40 +197,31 @@ class Gun_2 <<geplant>>
 Weapon <|-- Gun_2
 Weapon <|.. Gun : geplant
 
-class GlobalData {
-    World : Node
-}
+class GlobalData <<Autoload>>
 
-' ---------- Geplant: Level & Karten ----------
-class LevelSystem <<geplant>> {
-    current_level : int
-    current_exp : int
-    exp_to_next_level : int
-    --
-    add_exp(amount : int)
-    level_up()
-}
-
-class CardPool <<geplant>> {
-    available_cards : Array[Card]
-    --
-    get_random_cards(n : int) : Array[Card]
-}
-
-class Card <<geplant>> {
+' ---------- Karten ----------
+class StatUpgrade <<Resource>> {
     title : String
     description : String
-    stat_target : String
-    value : float
+    icon : Texture2D
+    stat : StringName
+    amount : float
+    mode : Mode (ADD / MULTIPLY)
+    weight : float
     --
-    apply(target_stats : Stats)
+    apply(stats : Stats)
 }
 
-' ---------- Beziehungen (implementiert) ----------
-Player *-- Stats
-Player *-- HurtBox
+class SpecialUpgrade <<geplant>> {
+    apply(player)
+}
 
-Enemy *-- Stats
+' ---------- Beziehungen ----------
+Player *-- PlayerStats
+Player *-- HurtBox
+Player *-- PickupArea
+
+Enemy *-- EnemyStats
 Enemy *-- HitBox
 Enemy *-- HurtBox
 Enemy *-- healthbar
@@ -202,81 +239,94 @@ enemy_spawner ..> Enemy : erzeugt (Pool)
 Enemy ..> enemy_spawner : signalisiert Tod\n(died)
 enemy_spawner --> Player : Mindestabstand
 
-GunNode2D *-- Gun
-GunNode2D --> Player : folgt / liest attack_speed
-Gun ..> Bullet : erzeugt
-Gun ..> GlobalData : hängt Bullet in World ein
+Enemy ..> XpGem : droppt bei Tod\n(xp_value)
+PickupArea ..> XpGem : zieht an (attract_to)
+PickupArea ..> PlayerStats : liest pickup_radius
+XpGem ..> PlayerStats : add_xp()
 
-' ---------- Beziehungen (geplant) ----------
-Player *-- LevelSystem
-LevelSystem --> CardPool : zieht Karten
-CardPool "1" *-- "many" Card
-Enemy ..> LevelSystem : signalisiert Tod\n(exp_value)
+GunNode2D *-- Gun
+GunNode2D --> PlayerStats : liest attack_speed,\nget_total_damage(), pierce
+Gun ..> Bullet : erzeugt
+
+StatUpgrade ..> Stats : ändert Werte
+SpecialUpgrade ..> Player : geplant
 
 }
 
 rectangle "UI / Screens" {
 
-    class SceneManager <<geplant>> {
-        current_state : GameState
+    class Settings <<Autoload>> {
+        fullscreen : bool
         --
-        start_game()
-        pause_game()
-        resume_game()
-        end_game()
-        go_to_main_menu()
-        restart()
+        set_fullscreen(value : bool)
+        save()
+        _apply_fullscreen()
     }
 
-    class StartScreen <<geplant>> {
+    class MainMenu {
         _on_start_pressed()
+        _on_settings_pressed()
+        _on_settings_closed()
+        _on_exit_pressed()
+    }
+
+    class SettingsMenu {
+        <<signal>> closed
+        ..
+        open()
+    }
+
+    class PauseMenu {
+        _unhandled_input()
+        open()
+        resume()
+        _on_settings_pressed()
+        _on_main_menu_pressed()
+    }
+
+    class DeathScreen {
+        _on_player_died()
+        _on_play_again_pressed()
         _on_quit_pressed()
     }
 
-    class PauseScreen <<geplant>> {
-        _ready()
-        _on_resume_pressed()
-        _on_quit_to_menu_pressed()
-        toggle()
-    }
-
-    class EndScreen <<geplant>> {
-        _ready()
-        _on_restart_pressed()
-        _on_quit_pressed()
-        show_result(score : int)
-    }
-
-    class CardSelectionScreen <<geplant>> {
-        offered_cards : Array[Card]
+    class LevelUpScreen {
+        card_pool : Array[StatUpgrade]
         --
-        _ready()
-        _on_card_selected(card : Card)
+        _on_leveled_up(new_level)
+        _show_choices()
+        _on_card_chosen(upgrade)
+        _pick_cards(count) : Array[StatUpgrade]
     }
 
-    class HUD {
-        Lebensleiste : healthbar
-        EXP-Leiste : healthbar
+    class UpgradeCard {
+        setup(upgrade : StatUpgrade)
     }
+
+    class PlayerHealthbar
+    class PlayerExperienceBar {
+        _update(xp, needed, level)
+    }
+
+    class HUD
 }
 
-HUD *-- healthbar
+HUD *-- PlayerHealthbar
+HUD *-- PlayerExperienceBar
+PlayerHealthbar *-- healthbar
+PlayerHealthbar ..> PlayerStats : health_changed
+PlayerExperienceBar ..> PlayerStats : xp_changed
 
-' ---------- Beziehungen (UI <-> Game, geplant) ----------
+' ---------- Beziehungen (UI <-> Game) ----------
+MainMenu *-- SettingsMenu
+PauseMenu *-- SettingsMenu
+SettingsMenu ..> Settings : set_fullscreen()
 
-StartScreen ..> SceneManager : start_game()
-PauseScreen ..> SceneManager : pause_game() / resume_game()
-EndScreen ..> SceneManager : restart() / go_to_main_menu()
-
-SceneManager ..> Player : pausiert / signalisiert
-SceneManager <.. Player : signalisiert Tod (Game Over)
-
-GlobalData <.. SceneManager : liest World-Referenz
-
-LevelSystem ..> SceneManager : level_up() → pause_game()
-SceneManager ..> CardSelectionScreen : öffnet
-CardSelectionScreen ..> Card : ruft apply()
-Card ..> Stats : ändert Werte
+DeathScreen ..> PlayerStats : health_depleted → pausiert
+LevelUpScreen ..> PlayerStats : leveled_up → pausiert
+LevelUpScreen "1" o-- "many" StatUpgrade : card_pool
+LevelUpScreen *-- UpgradeCard : zeigt 3 Karten
+LevelUpScreen ..> StatUpgrade : ruft apply()
 
 @enduml
 
