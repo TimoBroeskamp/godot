@@ -2,6 +2,9 @@ extends CanvasLayer
 ## On level-up: pauses the game and offers CHOICES random cards from card_pool.
 
 const CARD_SCENE := preload("res://UI/upgrade_card.tscn")
+const LEVEL_UP_RING := preload("res://components/effects/level_up_ring.tscn")
+const RING_DELAY := 0.4  ## seconds the ring plays (game frozen) before the cards show
+const PLAYER_CENTER := Vector2(0, -20)
 const CHOICES := 3
 
 @export var card_pool: Array[StatUpgrade] = []
@@ -9,21 +12,32 @@ const CHOICES := 3
 @onready var card_row: HBoxContainer = %CardRow
 
 var _stats: PlayerStats
+var _player: Node2D
 var _pending_levels := 0
+var _opening := false
 
 
 func _ready() -> void:
 	hide()
 	var player = get_tree().get_first_node_in_group("player")
 	if player:
+		_player = player
 		_stats = player.get_node("Stats")
 		_stats.leveled_up.connect(_on_leveled_up)
 
 
 func _on_leveled_up(_new_level: int) -> void:
 	_pending_levels += 1
-	if not visible:
-		_show_choices()
+	if visible or _opening:
+		return
+	# Freeze the game, play the ring around the player, then show the cards
+	_opening = true
+	get_tree().paused = true
+	var ring = LEVEL_UP_RING.instantiate()
+	ElementFx.spawn_effect(get_tree(), ring, _player.global_position + PLAYER_CENTER)
+	await get_tree().create_timer(RING_DELAY).timeout  # this timer also runs while paused
+	_opening = false
+	_show_choices()
 
 
 func _show_choices() -> void:

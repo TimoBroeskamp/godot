@@ -8,7 +8,7 @@ signal leveled_up(new_level: int)
 signal pickup_radius_changed(radius: float)
 
 @export_group("Progression")
-@export var base_xp: float = 5.0           ## XP needed for level 1 -> 2
+@export var base_xp: float = 3.0           ## XP needed for level 1 -> 2
 @export var xp_growth: float = 1.3         ## how fast the requirement grows per level
 @export var xp_gain: float = 1.0 : set = set_xp_gain                        ## XP multiplier (1.2 = +20%)
 @export var pickup_radius: float = 60.0 : set = set_pickup_radius          ## gem magnet range in px

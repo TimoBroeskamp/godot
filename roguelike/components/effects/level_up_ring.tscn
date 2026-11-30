@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://components/effects/level_up_ring.gd" id="1_ring"]
+
+[sub_resource type="Gradient" id="Gradient_gold"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 0.85, 1, 1, 0.85, 0.3, 1, 1, 0.7, 0.1, 0)
+
+[node name="LevelUpRing" type="Node2D"]
+process_mode = 3
+z_index = 2
+script = ExtResource("1_ring")
+
+[node name="Sparkles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 160.0
+damping_min = 120.0
+damping_max = 200.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_gold")
