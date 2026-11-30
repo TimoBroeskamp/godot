@@ -27,6 +27,7 @@ class Player {
 
 abstract class Enemy {
     stats : EnemyStats
+    status : StatusEffects
     --
     <<signal>> died(enemy)
     ..
@@ -36,6 +37,7 @@ abstract class Enemy {
     _physics_process()
     move_to_player()
     reset_state()
+    is_active() : bool
 }
 
 class Slime
@@ -80,6 +82,11 @@ class PlayerStats {
     pickup_radius : float
     damage_multiplier : float
     pierce : int
+    elements : Dictionary
+    element_slots : int
+    burn_* / slow_* / freeze_duration
+    chain_* / bonus_vs_*
+    taken_upgrades : Array[String]
     --
     <<signal>> xp_changed(xp, needed)
     <<signal>> leveled_up(new_level)
@@ -88,6 +95,9 @@ class PlayerStats {
     xp_to_next() : int
     add_xp(amount : float)
     get_total_damage() : float
+    element_level(element) : int
+    has_element(element) : bool
+    can_add_element() : bool
 }
 
 class EnemyStats {
@@ -174,7 +184,7 @@ class GunNode2D {
 }
 
 class Gun {
-    shoot(damage : float, pierce : int)
+    shoot(stats : PlayerStats)
 }
 
 class Bullet {
@@ -182,6 +192,7 @@ class Bullet {
     target_position : Vector2
     despawn_time : int
     pierce : int
+    player_stats : PlayerStats
     --
     _ready()
     _physics_process()
@@ -209,11 +220,63 @@ class StatUpgrade <<Resource>> {
     mode : Mode (ADD / MULTIPLY)
     weight : float
     --
+    is_available(stats) : bool
     apply(stats : Stats)
 }
 
-class SpecialUpgrade <<geplant>> {
-    apply(player)
+class ElementUpgrade <<Resource>> {
+    element : StringName
+    tier : int
+    changes : Dictionary
+    --
+    is_available(stats) : bool
+    apply(stats : Stats)
+}
+
+StatUpgrade <|-- ElementUpgrade
+
+' ---------- Elemente / Statuseffekte ----------
+class StatusEffects {
+    burn_dps / burn_time
+    slow / chill_time
+    freeze_time
+    --
+    on_bullet_hit(stats, damage) : float
+    apply_burn()
+    apply_chill()
+    freeze()
+    speed_multiplier() : float
+    reset()
+}
+
+class ElementFx <<static>> {
+    color(element) : Color
+    ramp(element) : Gradient
+    configure_trail()
+    spawn_effect()
+    spawn_ground()
+    enemies_near() : Array[Enemy]
+}
+
+class GroundPatch {
+    element : StringName
+    lifetime : float
+}
+
+class FireExplosion {
+    radius : float
+    damage : float
+}
+
+class LightningArc {
+    {static} chain(from, stats, damage)
+    setup(from, to)
+}
+
+class HitSpark
+
+class Fusion <<geplant>> {
+    element_slots + 1
 }
 
 ' ---------- Beziehungen ----------
@@ -245,11 +308,25 @@ PickupArea ..> PlayerStats : liest pickup_radius
 XpGem ..> PlayerStats : add_xp()
 
 GunNode2D *-- Gun
-GunNode2D --> PlayerStats : liest attack_speed,\nget_total_damage(), pierce
+GunNode2D --> PlayerStats : liest attack_speed,\ngibt Stats an Gun
 Gun ..> Bullet : erzeugt
 
 StatUpgrade ..> Stats : ändert Werte
-SpecialUpgrade ..> Player : geplant
+ElementUpgrade ..> PlayerStats : setzt Element
+Fusion ..> PlayerStats : geplant: Elemente kombinieren
+
+Enemy *-- StatusEffects
+Bullet ..> StatusEffects : on_bullet_hit()
+Bullet ..> LightningArc : Electro
+Bullet ..> GroundPatch : Frost Trail
+Bullet ..> HitSpark : erzeugt
+StatusEffects ..> GroundPatch : Wildfire
+StatusEffects ..> FireExplosion : Combustion
+FireExplosion ..> StatusEffects : entzündet
+GroundPatch ..> StatusEffects : brennt / kühlt
+LightningArc ..> Enemy : springt über
+StatusEffects ..> ElementFx
+
 
 }
 
@@ -324,7 +401,7 @@ SettingsMenu ..> Settings : set_fullscreen()
 
 DeathScreen ..> PlayerStats : health_depleted → pausiert
 LevelUpScreen ..> PlayerStats : leveled_up → pausiert
-LevelUpScreen "1" o-- "many" StatUpgrade : card_pool
+LevelUpScreen "1" o-- "many" StatUpgrade : card_pool\n(filtert is_available)
 LevelUpScreen *-- UpgradeCard : zeigt 3 Karten
 LevelUpScreen ..> StatUpgrade : ruft apply()
 
