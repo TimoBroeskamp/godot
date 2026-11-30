@@ -65,7 +65,7 @@ shape = SubResource("CapsuleShape2D_u33sy")
 
 [node name="Stats" type="Node" parent="." unique_id=1389067803]
 script = ExtResource("1_2rch3")
-max_health = 20.0
+max_health = 10.0
 damage = 2.0
 xp_value = 3
 
