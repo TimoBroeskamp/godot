@@ -16,6 +16,6 @@ func _physics_process(delta: float) -> void:
 			can_shoot = true
 
 	if Input.is_action_pressed("mouse_left") and can_shoot:
-		$Gun.shoot()
+		$Gun.shoot(target.stats.damage)
 		can_shoot = false
 		shoot_timer = 1.0 / target.stats.attack_speed
