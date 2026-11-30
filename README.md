@@ -7,8 +7,8 @@
 - [x] enemy deals damage
 - [x] add spawning logic
 - [x] add HUD(Pause screen and Main screen)
-- [ ] add Levels
-- [ ] add 3 simple augments
+- [x] add Levels
+- [x] add 3 simple augments
 - [ ] add 2 more generic enemys
 
 ## Class Diagram
