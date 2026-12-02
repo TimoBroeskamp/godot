@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ElementUpgrade" format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/element_upgrade.gd" id="1_element"]
+
+[resource]
+script = ExtResource("1_element")
+element = &"fire"
+tier = 0
+requires_tier = 1
+repeatable = true
+changes = {"burn_tick_rate": 0.3}
+title = "Fast Burn"
+description = "Burn ticks 30% faster"

@@ -22,6 +22,8 @@ signal pickup_radius_changed(radius: float)
 @export var elemental_damage: float = 0.0    ## flat bonus added to every elemental damage (burn/s, icy ground/s, each jump, explosions)
 @export var burn_dps: float = 0.0
 @export var burn_duration: float = 0.0
+@export var burn_tick_rate: float = 1.0     ## 1.3 = burn ticks 30% faster (more damage)
+@export var burn_max_stacks: int = 1         ## bullet hits stack burn up to this many times
 @export var burn_trail: bool = false         ## burning enemies leave burning ground
 @export var explosion_radius: float = 0.0    ## burning enemies explode on death (0 = off)
 @export var explosion_damage: float = 0.0    ## base damage of that explosion (elemental)
@@ -29,19 +31,26 @@ signal pickup_radius_changed(radius: float)
 @export var slow_duration: float = 0.0
 @export var frost_trail: bool = false        ## bullets leave icy ground
 @export var frost_ground_dps: float = 0.0    ## damage per second to enemies standing on icy ground
+@export var frost_patch_scale: float = 1.0   ## size of icy ground (1.3 = +30%)
 @export var freeze_duration: float = 0.0     ## hitting a chilled enemy freezes it (0 = off)
 @export var shard_count: int = 0             ## chilled enemies burst into this many ice shards on death
 @export var shard_damage_ratio: float = 0.0  ## shard damage relative to a normal bullet
+@export var shard_range_bonus: float = 0.0   ## extra px ice shards fly
 @export var shatter_bonus: float = 0.0       ## hitting a frozen enemy breaks the ice: +X damage, splashes nearby
 @export var chain_count: int = 0             ## electro: extra enemies a hit jumps to
 @export var chain_damage_ratio: float = 0.0
 @export var chain_range: float = 0.0
 @export var chain_bounce: bool = false       ## jumps go target -> target instead of all from the first
+@export var thunder_damage: float = 0.0      ## electro: every THUNDER_HITS-th hit on an enemy calls a bolt (0 = off)
 @export var bonus_vs_burning: float = 0.0    ## 0.5 = +50% damage vs burning enemies
+
+const THUNDER_HITS := 5
+const SHARD_BASE_RANGE := 105.0  ## px an ice shard flies before Long Shards
 
 var level := 1
 var xp := 0.0
 var elements: Dictionary = {}                ## StringName element -> tier
+var picked_cards: Array[StatUpgrade] = []    ## every card picked this run, in order (build overview)
 var taken_upgrades: Array[String] = []       ## resource paths of one-time cards already picked
 
 

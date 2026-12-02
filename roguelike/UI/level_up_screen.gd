@@ -48,7 +48,7 @@ func _show_choices() -> void:
 	for upgrade in _pick_cards(CHOICES):
 		var card = CARD_SCENE.instantiate()
 		card_row.add_child(card)
-		card.setup(upgrade)
+		card.setup(upgrade, _stats)
 		card.pressed.connect(_on_card_chosen.bind(upgrade))
 	show()
 	if card_row.get_child_count() > 0:
@@ -56,6 +56,7 @@ func _show_choices() -> void:
 
 
 func _on_card_chosen(upgrade: StatUpgrade) -> void:
+	_stats.picked_cards.append(upgrade)
 	upgrade.apply(_stats)
 	_pending_levels -= 1
 	if _pending_levels > 0:

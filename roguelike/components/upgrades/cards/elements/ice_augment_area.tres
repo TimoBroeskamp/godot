@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ElementUpgrade" format=3]
+
+[ext_resource type="Script" path="res://components/upgrades/element_upgrade.gd" id="1_element"]
+
+[resource]
+script = ExtResource("1_element")
+element = &"ice"
+tier = 0
+requires_tier = 2
+repeatable = true
+changes = {"frost_patch_scale": 0.3}
+title = "Wider Frost"
+description = "Icy ground is 30% bigger"

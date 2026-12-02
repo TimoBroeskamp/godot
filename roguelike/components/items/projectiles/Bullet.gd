@@ -4,7 +4,6 @@ const HIT_SPARK := preload("res://components/effects/hit_spark.tscn")
 const GROUND_PATCH := preload("res://components/effects/ground_patch.tscn")
 const FROST_TRAIL_SPACING := 24.0
 const FROST_TRAIL_LIFETIME := 2.0
-const SHARD_DESPAWN_TIME := 0.35
 const SHARD_SPEED := 300
 const SHARD_SCALE := 0.6
 
@@ -33,6 +32,7 @@ func _physics_process(delta: float) -> void:
 			var patch: GroundPatch = GROUND_PATCH.instantiate()
 			patch.element = &"ice"
 			patch.lifetime = FROST_TRAIL_LIFETIME
+			patch.scale = Vector2.ONE * player_stats.frost_patch_scale
 			patch.player_stats = player_stats
 			ElementFx.spawn_ground(get_tree(), patch, global_position)
 
@@ -42,8 +42,9 @@ func _ready() -> void:
 	if player_stats:
 		_element = player_stats.primary_element()
 	if is_shard:
-		despawn_time = SHARD_DESPAWN_TIME
 		speed = SHARD_SPEED
+		var bonus := player_stats.shard_range_bonus if player_stats else 0.0
+		despawn_time = (PlayerStats.SHARD_BASE_RANGE + bonus) / SHARD_SPEED
 		scale = Vector2.ONE * SHARD_SCALE
 		_element = &"ice"
 	if _element != &"":

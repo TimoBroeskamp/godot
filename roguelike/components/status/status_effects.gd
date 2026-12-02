@@ -22,6 +22,7 @@ var enemy: Enemy
 var player_stats: PlayerStats  # who applied the last status (for Combustion / Ice Shards values)
 
 var burn_dps := 0.0
+var burn_stacks := 0
 var burn_time := 0.0
 var burn_trail := false
 var slow := 0.0
@@ -31,6 +32,7 @@ var freeze_time := 0.0
 var _burn_tick := 0.0
 var _trail_timer := 0.0
 var _freeze_cooldown := 0.0
+var _thunder_hits := 0
 var _sprite: CanvasItem
 
 @onready var flames: CPUParticles2D = $Flames
@@ -73,17 +75,27 @@ func on_bullet_hit(stats: PlayerStats, damage: float) -> float:
 		bonus += _shatter(stats, damage)
 
 	if stats.has_element(&"fire"):
-		apply_burn(stats.get_burn_dps(), stats.burn_duration, stats.burn_trail, stats)
+		apply_burn(stats.get_burn_dps(), stats.burn_duration, stats.burn_trail, stats, true)
 	if stats.has_element(&"ice"):
 		if stats.freeze_duration > 0.0 and chill_time > 0.0 and freeze_time <= 0.0 and _freeze_cooldown <= 0.0:
 			freeze(stats.freeze_duration)
 		apply_chill(stats.slow_amount, stats.slow_duration, stats)
+	if stats.has_element(&"electro") and stats.thunder_damage > 0.0:
+		_thunder_hits += 1
+		if _thunder_hits >= PlayerStats.THUNDER_HITS:
+			_thunder_hits = 0
+			LightningArc.strike(get_tree(), enemy, stats)
 	return bonus
 
 
-func apply_burn(dps: float, duration: float, trail: bool, source: PlayerStats) -> void:
+## `add_stack`: bullet hits stack burn (up to burn_max_stacks), ground/explosions only ignite.
+func apply_burn(dps: float, duration: float, trail: bool, source: PlayerStats, add_stack := false) -> void:
 	if dps <= 0.0 or duration <= 0.0:
 		return
+	if add_stack and is_burning():
+		burn_stacks = mini(burn_stacks + 1, maxi(1, source.burn_max_stacks))
+	else:
+		burn_stacks = maxi(burn_stacks, 1)
 	burn_dps = maxf(burn_dps, dps)
 	burn_time = maxf(burn_time, duration)
 	burn_trail = burn_trail or trail
@@ -108,8 +120,10 @@ func freeze(duration: float) -> void:
 
 func reset() -> void:
 	burn_dps = 0.0
+	burn_stacks = 0
 	burn_time = 0.0
 	burn_trail = false
+	_thunder_hits = 0
 	slow = 0.0
 	chill_time = 0.0
 	freeze_time = 0.0
@@ -138,9 +152,12 @@ func _physics_process(delta: float) -> void:
 func _process_burn(delta: float) -> void:
 	burn_time -= delta
 	_burn_tick += delta
-	if _burn_tick >= BURN_TICK:
-		_burn_tick -= BURN_TICK
-		enemy.stats.health -= burn_dps * BURN_TICK
+	# Faster ticks (Fast Burn) keep the damage per tick, so they add damage
+	var tick_rate := player_stats.burn_tick_rate if player_stats else 1.0
+	var interval := BURN_TICK / maxf(tick_rate, 0.1)
+	while _burn_tick >= interval:
+		_burn_tick -= interval
+		enemy.stats.health -= burn_dps * BURN_TICK * burn_stacks
 		if not enemy.is_active():
 			return  # burned to death this tick
 
@@ -157,6 +174,7 @@ func _process_burn(delta: float) -> void:
 	if burn_time <= 0.0:
 		burn_time = 0.0
 		burn_dps = 0.0
+		burn_stacks = 0
 		burn_trail = false
 		_burn_tick = 0.0
 		flames.emitting = false

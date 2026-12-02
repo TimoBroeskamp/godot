@@ -7,7 +7,7 @@ extends Button
 @onready var description_label: Label = %Description
 
 
-func setup(upgrade: StatUpgrade) -> void:
+func setup(upgrade: StatUpgrade, stats: PlayerStats = null) -> void:
 	title_label.text = upgrade.title
 	description_label.text = upgrade.description
 	icon_rect.texture = upgrade.icon
@@ -16,6 +16,11 @@ func setup(upgrade: StatUpgrade) -> void:
 		title_label.add_theme_color_override("font_color", ElementFx.color(upgrade.element))
 	var rarity_color: Color = StatUpgrade.RARITY_COLORS[upgrade.rarity]
 	rarity_label.text = StatUpgrade.RARITY_NAMES[upgrade.rarity]
+	# Repeatable augments: show how often it was already picked
+	if stats and upgrade is ElementUpgrade and upgrade.repeatable:
+		var picks: int = upgrade.times_taken(stats)
+		if picks > 0:
+			rarity_label.text += " · x%d" % picks
 	rarity_label.add_theme_color_override("font_color", rarity_color)
 	_apply_border(rarity_color)
 

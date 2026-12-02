@@ -3,7 +3,8 @@ extends CanvasLayer
 
 const MAIN_MENU_SCENE := "res://UI/main_menu.tscn"
 
-@onready var main_panel: Control = %MainPanel
+@onready var content: Control = %Content
+@onready var build_panel: BuildPanel = %BuildPanel
 @onready var resume_button: Button = %ResumeButton
 @onready var settings_button: Button = %SettingsButton
 @onready var main_menu_button: Button = %MainMenuButton
@@ -36,7 +37,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func open() -> void:
 	get_tree().paused = true
 	settings_menu.hide()
-	main_panel.show()
+	content.show()
+	var player = get_tree().get_first_node_in_group("player")
+	if player:
+		build_panel.refresh(player.get_node("Stats"))
 	show()
 	resume_button.grab_focus()
 
@@ -47,13 +51,13 @@ func resume() -> void:
 
 
 func _on_settings_pressed() -> void:
-	main_panel.hide()
+	content.hide()
 	settings_menu.open()
 
 
 func _on_settings_closed() -> void:
 	settings_menu.hide()
-	main_panel.show()
+	content.show()
 	settings_button.grab_focus()
 
 

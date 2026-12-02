@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://UI/pause_menu.tscn" id="20_pause"]
 [ext_resource type="PackedScene" path="res://UI/death_screen.tscn" id="21_death"]
 [ext_resource type="PackedScene" path="res://UI/level_up_screen.tscn" id="22_levelup"]
+[ext_resource type="PackedScene" path="res://UI/build_overlay.tscn" id="23_build"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_j4wcn"]
 
@@ -1098,3 +1099,5 @@ layout_mode = 2
 [node name="DeathScreen" parent="." unique_id=409166449 instance=ExtResource("21_death")]
 
 [node name="LevelUpScreen" parent="." unique_id=2125167371 instance=ExtResource("22_levelup")]
+
+[node name="BuildOverlay" parent="." instance=ExtResource("23_build")]
